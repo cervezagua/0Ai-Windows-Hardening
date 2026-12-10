@@ -1,19 +1,20 @@
 # 0AI - Windows Hardening Kit
 
 ### Windows 11 Privacy, AI Disablement & Security Hardening
-**Version:** `v2.15.3`
+**Version:** `v2.15.4`
 
-**Supported baselines:** Windows 11 25H2 (OS Build **26200.9974+**) and 26H2
-(OS Build **26300.9974+**), through the **November 10 2026 Patch Tuesday
-KB5132061**. 24H2 still works, but **24H2 Home and Pro reached end of
-support on October 13 2026** (KB5127648 was their last update); 24H2
-Enterprise and Education get KB5132061 as 26100.9974 and keep receiving
+**Supported baselines:** Windows 11 25H2 (OS Build **26200.10248+**) and
+26H2 (OS Build **26300.10248+**), through the **December 8 2026 Patch
+Tuesday KB5135566**. 24H2 still works, but **24H2 Home and Pro reached end
+of support on October 13 2026** (KB5127648 was their last update); 24H2
+Enterprise and Education get KB5135566 as 26100.10248 and keep receiving
 fixes until October 12 2027.
 Earlier builds still work but the 25H2-specific switches (e.g. File Explorer
 AI Actions, IsoEnvBroker, RemoveMicrosoftCopilotApp) are no-ops.
 Also reviewed: the October 26 out-of-band **KB5134133** (.9725), the
 October 28 preview **KB5127936** (.9818) and the November 19 preview
-**KB5132057** (.10075). There is no December 2026 preview.
+**KB5132057** (.10075). There is no December 2026 preview; previews resume
+in January 2027.
 
 **Edition note.** Microsoft's WindowsAI policy reference marks several
 policies the kit writes as **not applying to Pro** — `DisableSettingsAgent`,
@@ -125,6 +126,42 @@ the manifest. No changes.
 reinstalled by `Revert.ps1`. Opt in only if you're comfortable with that.
 
 ---
+
+## What's new in v2.15.4
+
+**Checked the December 8 2026 Patch Tuesday,
+[KB5135566](https://support.microsoft.com/help/5135566)** (26200/26300.10248,
+and 26100.10248 for 24H2 Enterprise/Education). It is the new baseline. It
+carries the November 19 preview's changes (including the new Windows Search,
+covered in v2.15.3) and changes **no policy the kit uses**. There was no
+out-of-band release and there is no December preview.
+
+- **Copilot key:** Microsoft fixed the key opening Settings instead of
+  Microsoft 365 Copilot for new users. The kit's `SetCopilotHardwareKey`
+  policy, which strips the key's AI action, is unaffected.
+- **Five-digit build revisions** (.10248 and up). Microsoft warns that
+  "scripts, or third-party tools that use 9999 as the maximum build revision
+  might not work as expected". The kit's build gates compare only the main
+  build number (26200 / 26300), and the revision (UBR) is only displayed in
+  reports, so the kit is unaffected.
+- **Constrained PowerShell remoting** (JEA or App Control/WDAC endpoints) may
+  now fail with "Creation of nested pipelines is not supported". The kit
+  does not use remoting and already refuses to run outside FullLanguage mode,
+  so this does not affect it.
+- **Known issue, not caused by the kit:** after KB5135566, Bluetooth
+  hands-free calling can fail, including Phone Link calls ("We couldn't
+  connect to your mobile device"). Microsoft is fixing it in Windows and in
+  Phone Link. If DEBLOAT removed Phone Link, that is unrelated to this bug.
+- **Resolved by KB5135566:** the PxHlpa64.sys boot loop with VBS on, and SQL
+  Server linked-server connections staying open.
+- **AI components** (Copilot+ PCs): the KB says 1.2611.1231.0, while
+  Microsoft's AI components page lists 1.2611.1232.0 from November 19. They
+  stay covered by the existing WindowsAI policies either way.
+- **Watching:**
+  - the WindowsAI agent-connector, Settings-agent, Recall-export and Click to
+    Do policies, all still marked Windows Insider Preview;
+  - a documented control for the new Search's web "quick answers";
+  - the January 2027 releases.
 
 ## What's new in v2.15.3
 
